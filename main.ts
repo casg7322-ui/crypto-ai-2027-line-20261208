@@ -43,6 +43,16 @@ function validate(text: string): void {
   if (!text.includes("2027")) {
     throw new Error("entry.txt must name the year 2027");
   }
+  // A bold line earns its name by being checkable: it must pin the
+  // prediction to a month inside 2027, not float across the whole
+  // year where almost any outcome could claim it.
+  const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  if (!MONTHS.some((month) => text.includes(`${month} 2027`))) {
+    throw new Error("entry.txt must pin its prediction to a month in 2027");
+  }
   if (!/\bagent\b/i.test(text)) {
     throw new Error("entry.txt must stake its prediction on an AI agent");
   }
